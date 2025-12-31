@@ -1,0 +1,61 @@
+<!-- ========== VIEW ASSESSMENTS HTML ========== -->
+<!-- File: admin/view-assessments/view-assessments.component.html -->
+<div class="page-container">
+  <nav class="navbar">
+    <button class="btn-back" (click)="goBack()">← Back to Dashboard</button>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </nav>
+
+  <div class="content">
+    <h2>All Assessments</h2>
+
+    @if (loading()) {
+      <div class="loading">Loading...</div>
+    }
+
+    @if (!loading() && assessments().length === 0) {
+      <div class="empty-state">
+        <p>No assessments created yet.</p>
+        <button class="btn btn-primary" (click)="router.navigate(['/admin/create-assessment'])">
+          Create Your First Assessment
+        </button>
+      </div>
+    }
+
+    <div class="assessments-grid">
+      @for (assessment of assessments(); track assessment.id) {
+        <div class="assessment-card">
+          <h3>{{ assessment.title }}</h3>
+          <p>{{ assessment.description }}</p>
+          <div class="meta">
+            <span>⏱️ {{ assessment.duration_minutes }} minutes</span>
+          </div>
+          <button class="btn btn-primary" (click)="openAssignModal(assessment)">
+            Assign to Candidate
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (showAssignModal()) {
+    <div class="modal-overlay" (click)="closeAssignModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <h3>Assign Assessment</h3>
+        <p>{{ selectedAssessment()?.title }}</p>
+        
+        <select [(ngModel)]="selectedCandidate" class="form-control">
+          <option value="">Select a candidate</option>
+          @for (candidate of candidates(); track candidate.id) {
+            <option [value]="candidate.email">{{ candidate.email }}</option>
+          }
+        </select>
+
+        <div class="modal-buttons">
+          <button class="btn btn-secondary" (click)="closeAssignModal()">Cancel</button>
+          <button class="btn btn-primary" (click)="assignAssessment()">Assign</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

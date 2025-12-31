@@ -1,0 +1,103 @@
+@if (!loading()) {
+  <div class="assessment-container">
+    <div class="timer-bar" [class.warning]="isTimeWarning()">
+      <div class="timer-content">
+        <span class="timer-label">⏱️ Time Remaining:</span>
+        <span class="timer-value">
+          {{ remainingMinutes() }}:{{ remainingSeconds() < 10 ? '0' + remainingSeconds() : remainingSeconds() }}
+        </span>
+      </div>
+    </div>
+
+    <div class="assessment-header">
+      <h2>{{ assessment()?.title }}</h2>
+      <p>{{ assessment()?.description }}</p>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progress()"></div>
+      </div>
+      @if (assessment(); as assess) {
+  <p class="progress-text">
+    {{ answers().size }} of {{ assess.questions.length }} answered
+  </p>
+}
+
+    </div>
+
+    <div class="question-navigation">
+      <div class="nav-buttons">
+        @for (q of assessment()?.questions; track $index) {
+          <button
+            class="nav-btn"
+            [class.active]="currentQuestionIndex() === $index"
+            [class.answered]="answers().has($index)"
+            (click)="goToQuestion($index)">
+            {{ $index + 1 }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (assessment(); as assess) {
+      <div class="question-container">
+        <div class="question-card">
+          <h3>Question {{ currentQuestionIndex() + 1 }} of {{ assess.questions.length }}</h3>
+          <p class="question-text">{{ assess.questions[currentQuestionIndex()].question_text }}</p>
+
+          <div class="options-list">
+            @for (option of assess.questions[currentQuestionIndex()].options; track $index) {
+              <div
+                class="option-item"
+                [class.selected]="isOptionSelected(currentQuestionIndex(), $index)"
+                (click)="selectOption(currentQuestionIndex(), $index)">
+                <input
+                  type="radio"
+                  [checked]="isOptionSelected(currentQuestionIndex(), $index)"
+                  [id]="'option-' + $index"
+                />
+                <label [for]="'option-' + $index">
+                  <span class="option-letter">{{ ['A', 'B', 'C', 'D'][$index] }}</span>
+                  <span class="option-text">{{ option }}</span>
+                </label>
+              </div>
+            }
+          </div>
+
+          <div class="navigation-buttons">
+            <button
+              class="btn btn-secondary"
+              (click)="previousQuestion()"
+              [disabled]="currentQuestionIndex() === 0">
+              ← Previous
+            </button>
+
+            @if (currentQuestionIndex() < assess.questions.length - 1) {
+              <button class="btn btn-primary" (click)="nextQuestion()">
+                Next →
+              </button>
+            }
+
+            @if (currentQuestionIndex() === assess.questions.length - 1) {
+              <button
+                class="btn btn-success"
+                (click)="submitAssessment()"
+                [disabled]="submitting()">
+                {{ submitting() ? 'Submitting...' : 'Submit Assessment' }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+  </div>
+}
+
+@if (loading()) {
+  <div class="loading-container">
+    <div class="spinner-large"></div>
+    <p>Loading assessment...</p>
+  </div>
+}

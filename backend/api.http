@@ -1,0 +1,148 @@
+### Test API Root
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+### Login - Successful
+POST http://127.0.0.1:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@assessment.com",
+  "password": "admin123"
+}
+
+### Login - Wrong password
+POST http://127.0.0.1:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@assessment.com",
+  "password": "wrongpassword"
+}
+
+### Login - User not found
+POST http://127.0.0.1:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "a@abc.com",
+  "password": "0749"
+}
+
+### Get Current User Info
+# Replace <ACCESS_TOKEN> with the token received from successful login
+GET http://127.0.0.1:8000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWxhQGV4YW1wbGUuY29tIiwicm9sZSI6ImNhbmRpZGF0ZSIsImV4cCI6MTc2Njg2Mjg1MX0.K2i4z_6amMha5zp5GRV4NJJVO5qD3Z72mOv9jZfl7XE
+
+### ---------------------------------------------------------------------------------------------------------------
+
+### Admin Login (replace with actual admin credentials)
+POST http://127.0.0.1:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "adminpassword"
+}
+
+### Save the token from login response as {{admin_token}} for auth in next requests
+
+### Generate Candidate Credentials
+POST http://127.0.0.1:8000/api/admin/generate-candidate
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBhc3Nlc3NtZW50LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2NjkzNzk0OX0.OUD17r2gbqrL9fYAmWRFEbwz8kCrk3MpkTJmJ5nXfWk
+
+{
+  "email": "aaa@example.com"
+}
+
+### Create Assessment
+POST http://127.0.0.1:8000/api/admin/assessments
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBhc3Nlc3NtZW50LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2NjkzNzk0OX0.OUD17r2gbqrL9fYAmWRFEbwz8kCrk3MpkTJmJ5nXfWk
+
+{
+  "title": "python developer",
+  "description": "current python versrion",
+  "duration_minutes": 20,
+  "questions": [
+    {
+      "question_text": "What current python versrion",
+      "options": ["12", "13", "14", "15"],
+      "correct_answer": 2
+    }
+  ]
+}
+
+### Get All Assessments
+GET http://127.0.0.1:8000/api/admin/assessments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBhc3Nlc3NtZW50LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2NjkzNDE1N30.hNlLr7kH9haZUhYJ-ZbrKPtd1atLi5tb-2iU5NU8EOs
+
+### Get Candidates for an Assessment
+GET http://127.0.0.1:8000/api/admin/assessments/695023a3cb988f789c8d7869/candidates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBhc3Nlc3NtZW50LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2Njg2MDUzMn0.1Ymd2T7AqUtKml14yVD8RcNaAjiC1d0a-h_EcgjGzDU
+
+### Assign Assessment to Candidate
+POST http://127.0.0.1:8000/api/admin/assign-assessment
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBhc3Nlc3NtZW50LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2Njk0MTA3Mn0.ppxR9XZ-wb7Z71T3B4H0gs4sqYzzv4Vn3S23ojfoW6k
+
+{
+  "assessment_id": "695153f1d85d3545c80cba47",
+  "candidate_email": "aaa@example.com"
+}
+
+
+### Get All Candidates
+GET http://127.0.0.1:8000/api/admin/candidates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbkBhc3Nlc3NtZW50LmNvbSIsInJvbGUiOiJhZG1pbiIsImV4cCI6MTc2Njg2MjM5N30.A8-e4jIXY30iFMY_VXUk82LkIDII-iOU2LycW2ds6Ho
+
+### ---------------------------------------------------------------------------------------------------
+### Get all assessments assigned to the candidate
+GET http://127.0.0.1:8000/api/candidate/assessments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWxhQGV4YW1wbGUuY29tIiwicm9sZSI6ImNhbmRpZGF0ZSIsImV4cCI6MTc2Njg2Mjg1MX0.K2i4z_6amMha5zp5GRV4NJJVO5qD3Z72mOv9jZfl7XE
+Content-Type: application/json
+
+###
+
+### Start an assessment
+GET http://127.0.0.1:8000/api/candidate/assessments/69502c4dbb42df98b8bd61c3/start
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYUBleGFtcGxlLmNvbSIsInJvbGUiOiJjYW5kaWRhdGUiLCJleHAiOjE3NjY4NjM3MjJ9.RNm05JrCNppywqev2wK-4PqpZNKcgwwFvKeGLcwHyno
+Content-Type: application/json
+
+###
+
+### Submit assessment answers
+POST http://127.0.0.1:8000/api/candidate/assessments/69502c4dbb42df98b8bd61c3/submit
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWxhQGV4YW1wbGUuY29tIiwicm9sZSI6ImNhbmRpZGF0ZSIsImV4cCI6MTc2Njg2MzA3Nn0.RKoyMqhD8Y2MXJyBOe8xPRJaWJD0QsHEMNTgBvk7kE4
+Content-Type: application/json
+
+[
+  {
+    "question_index": 0,
+    "selected_option": 1
+  },
+  {
+    "question_index": 1,
+    "selected_option": 2
+  }
+]
+
+###
+
+### Check assessment status
+GET http://127.0.0.1:8000/api/candidate/assessments/69502a4bbb42df98b8bd61c1/status
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYWxhQGV4YW1wbGUuY29tIiwicm9sZSI6ImNhbmRpZGF0ZSIsImV4cCI6MTc2Njg2MzA3Nn0.RKoyMqhD8Y2MXJyBOe8xPRJaWJD0QsHEMNTgBvk7kE4
+Content-Type: application/json
+
+###
+
+### Save single answer (auto-save)
+POST http://127.0.0.1:8000/api/candidate/assessments/69502c4dbb42df98b8bd61c3/save-answer
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYUBleGFtcGxlLmNvbSIsInJvbGUiOiJjYW5kaWRhdGUiLCJleHAiOjE3NjY4NjM3MjJ9.RNm05JrCNppywqev2wK-4PqpZNKcgwwFvKeGLcwHyno
+Content-Type: application/json
+
+{
+  "question_index": 0,
+  "selected_option": 2
+}

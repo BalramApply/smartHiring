@@ -1,0 +1,75 @@
+<!-- ========== CANDIDATE DASHBOARD HTML ========== -->
+<!-- File: candidate/dashboard/dashboard.component.html -->
+<div class="dashboard-container">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h1>Assessment System</h1>
+      <span class="badge">Candidate</span>
+    </div>
+    <div class="navbar-menu">
+      <span class="user-info">{{ userEmail() }}</span>
+      <button class="btn btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-content">
+    <div class="welcome-section">
+      <h2>My Assessments</h2>
+      <p>View and take your assigned assessments</p>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <div class="spinner-large"></div>
+        <p>Loading assessments...</p>
+      </div>
+    }
+
+    @if (!loading() && assessments().length === 0) {
+      <div class="empty-state">
+        <p>No assessments assigned yet.</p>
+      </div>
+    }
+
+    @if (!loading() && assessments().length > 0) {
+      <div class="assessments-grid">
+        @for (assessment of assessments(); track assessment.assignment_id) {
+          <div class="assessment-card"
+               [class.completed]="assessment.status === 'completed'"
+               [class.in-progress]="assessment.status === 'in_progress'">
+            <div class="status-badge" [class]="assessment.status">
+              @if (assessment.status === 'completed') {
+                Completed
+              } @else if (assessment.status === 'in_progress') {
+                In Progress
+              } @else {
+                Pending
+              }
+            </div>
+            <h3>{{ assessment.title }}</h3>
+            <p>{{ assessment.description }}</p>
+            <div class="meta">
+              <span>⏱️ {{ assessment.duration_minutes }} minutes</span>
+            </div>
+            
+            @if (assessment.status === 'completed' && assessment.score !== null) {
+              <div class="score-display">Score: {{ assessment.score }}%</div>
+            }
+
+            @if (assessment.status === 'pending' || assessment.status === 'in_progress') {
+              <button class="btn btn-primary" (click)="startAssessment(assessment.assignment_id)">
+                {{ assessment.status === 'in_progress' ? 'Continue' : 'Start Assessment' }}
+              </button>
+            }
+
+            @if (assessment.status === 'completed') {
+              <button class="btn btn-secondary" (click)="viewResult(assessment.assignment_id)">
+                View Result
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

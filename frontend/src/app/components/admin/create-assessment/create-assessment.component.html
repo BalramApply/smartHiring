@@ -1,0 +1,88 @@
+<div class="page-container">
+  <nav class="navbar">
+    <button class="btn-back" (click)="goBack()">← Back to Dashboard</button>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </nav>
+
+  <div class="content">
+    <div class="form-container">
+      <h2>Create New Assessment</h2>
+      <p class="subtitle">Fill in the details to create a new assessment</p>
+
+      <form [formGroup]="assessmentForm" (ngSubmit)="onSubmit()">
+
+        <!-- ASSESSMENT TITLE -->
+        <div class="form-group">
+          <label for="title">Assessment Title*</label>
+          <input type="text" id="title" formControlName="title" class="form-control" placeholder="e.g., Python Programming Quiz" />
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+          <label for="description">Description*</label>
+          <textarea id="description" formControlName="description" class="form-control" rows="3" placeholder="Brief description"></textarea>
+        </div>
+
+        <!-- DURATION -->
+        <div class="form-group">
+          <label for="duration">Duration (minutes)*</label>
+          <input type="number" id="duration" formControlName="duration_minutes" class="form-control" min="1" placeholder="30" />
+        </div>
+
+        <!-- QUESTIONS ARRAY -->
+        <div class="questions-section" formArrayName="questions">
+          <h3>Questions</h3>
+
+          <div *ngFor="let question of questions.controls; let qi = index" [formGroupName]="qi" class="question-card">
+            
+            <div class="question-header">
+              <h4>Question {{ qi + 1 }}</h4>
+              <button *ngIf="questions.length > 1" type="button" class="btn-remove" (click)="removeQuestion(qi)">✕ Remove</button>
+            </div>
+
+            <!-- QUESTION TEXT -->
+            <div class="form-group">
+              <label>Question Text*</label>
+              <input type="text" formControlName="question_text" class="form-control" placeholder="Enter your question" />
+            </div>
+
+            <!-- OPTIONS ARRAY -->
+            <div class="options-grid" formArrayName="options">
+              <div *ngFor="let option of getOptions(qi).controls; let oi = index" class="option-group">
+                <label>Option {{ oi + 1 }}*</label>
+                <input type="text" [formControlName]="oi" class="form-control" placeholder="Enter option {{ oi + 1 }}" />
+              </div>
+            </div>
+
+            <!-- CORRECT ANSWER -->
+            <div class="form-group">
+              <label>Correct Answer*</label>
+              <select formControlName="correct_answer" class="form-control">
+                <option [value]="0">Option 1</option>
+                <option [value]="1">Option 2</option>
+                <option [value]="2">Option 3</option>
+                <option [value]="3">Option 4</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- ADD QUESTION BUTTON -->
+          <button type="button" class="btn btn-add-question" (click)="addQuestion()">+ Add Another Question</button>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div *ngIf="success()" class="alert alert-success">Assessment created successfully! Redirecting...</div>
+
+        <!-- SUBMIT BUTTON -->
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+          {{ loading() ? 'Creating...' : 'Create Assessment' }}
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>

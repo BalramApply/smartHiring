@@ -1,0 +1,31 @@
+<!-- ========== ASSESSMENT RESULT HTML ========== -->
+<!-- File: candidate/assessment-result/assessment-result.component.html -->
+<div class="result-container">
+  <div class="result-card">
+    <div class="result-icon" [class.pass]="result()?.score >= 50">
+      {{ result()?.score >= 50 ? '🎉' : '📝' }}
+    </div>
+    
+    <h2>Assessment Submitted!</h2>
+    
+    <div class="score-display">
+      <div class="score-circle" [class.pass]="result()?.score >= 50">
+        <span class="score-value">{{ result()?.score }}%</span>
+      </div>
+    </div>
+
+    <div class="result-details">
+      <p><strong>Correct Answers:</strong> {{ result()?.correct_answers }} / {{ result()?.total_questions }}</p>
+      <p>
+        <strong>Status:</strong> 
+        <span [class.pass]="result()?.score >= 50" [class.fail]="result()?.score < 50">
+          {{ result()?.score >= 50 ? 'Passed ✅' : 'Failed ❌' }}
+        </span>
+      </p>
+    </div>
+
+    <button class="btn btn-primary" (click)="goToDashboard()">
+      Back to Dashboard
+    </button>
+  </div>
+</div>

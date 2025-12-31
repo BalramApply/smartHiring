@@ -1,0 +1,79 @@
+<!-- ========== CREATE CANDIDATE HTML ========== -->
+<!-- File: admin/create-candidate/create-candidate.component.html -->
+<div class="page-container">
+  <nav class="navbar">
+    <button class="btn-back" (click)="goBack()">← Back to Dashboard</button>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </nav>
+
+  <div class="content">
+    <div class="form-container">
+      <h2>Create New Candidate</h2>
+      <p class="subtitle">Enter candidate email to generate login credentials</p>
+
+      <form [formGroup]="candidateForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="email">Candidate Email</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            [class.is-invalid]="submitted() && f['email'].errors"
+            placeholder="candidate@example.com"
+          />
+          @if (submitted() && f['email'].errors) {
+            <div class="invalid-feedback">
+              @if (f['email'].errors['required']) {
+                <div>Email is required</div>
+              }
+              @if (f['email'].errors['email']) {
+                <div>Invalid email format</div>
+              }
+            </div>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger">{{ error() }}</div>
+        }
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+          {{ loading() ? 'Creating...' : 'Generate Credentials' }}
+        </button>
+      </form>
+
+      @if (generatedCredentials()) {
+        <div class="credentials-card">
+          <div class="success-icon">✅</div>
+          <h3>Candidate Created Successfully!</h3>
+          <p>Share these credentials with the candidate:</p>
+          
+          <div class="credential-item">
+            <label>Email:</label>
+            <div class="credential-value">
+              <span>{{ generatedCredentials()!.email }}</span>
+              <button type="button" class="btn-copy" (click)="copyToClipboard(generatedCredentials()!.email)">
+                📋 Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="credential-item">
+            <label>Password:</label>
+            <div class="credential-value">
+              <span class="password">{{ generatedCredentials()!.password }}</span>
+              <button type="button" class="btn-copy" (click)="copyToClipboard(generatedCredentials()!.password)">
+                📋 Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ Important:</strong> Save these credentials now. The password cannot be retrieved later!
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
